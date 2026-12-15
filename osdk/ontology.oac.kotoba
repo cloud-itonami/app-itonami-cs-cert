@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cs-cert
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.cscertitonami.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cs-cert")
+  (:iri-base "https://itonami.cloud/ns/cs-cert-itonami#")
+
+  (class :cs-cert-itonami/CertificationProgram
+    (:extends [:kotoba/Resource])
+    (:implements [:cs-cert-itonami/DomainGovernedArtifact])
+    (:primary-key :cs-cert-itonami/entityId)
+    (:required [:cs-cert-itonami/entityId :cs-cert-itonami/programCode :cs-cert-itonami/programName :cs-cert-itonami/validityMonths :cs-cert-itonami/isActive :cs-cert-itonami/lastUpdated])
+    (:invariant "A credential must be in 'active' state before a renewal request can be submitted; revoked credentials cannot be renewed.")
+    (:meaning "governs the state transitions of a credential from issuance through renewal to revocation"))
+
+  (class :cs-cert-itonami/CandidateRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:cs-cert-itonami/DomainGovernedArtifact])
+    (:primary-key :cs-cert-itonami/entityId)
+    (:required [:cs-cert-itonami/entityId :cs-cert-itonami/candidateName :cs-cert-itonami/organizationAffiliation :cs-cert-itonami/enrollmentDate :cs-cert-itonami/assessmentCount :cs-cert-itonami/isActive])
+    (:invariant "An assessment session score must be null until the session is marked as completed; passing threshold must be greater than zero.")
+    (:meaning "ensures that assessment sessions are properly linked to candidates and programs"))
+
+  (class :cs-cert-itonami/AssessmentSession
+    (:extends [:kotoba/Resource])
+    (:implements [:cs-cert-itonami/DomainGovernedArtifact])
+    (:primary-key :cs-cert-itonami/entityId)
+    (:required [:cs-cert-itonami/entityId :cs-cert-itonami/sessionCode :cs-cert-itonami/scheduledDate :cs-cert-itonami/score :cs-cert-itonami/passingThreshold :cs-cert-itonami/isCompleted])
+    (:invariant "Every certification program must contain at least one mandatory curriculum module before it can be marked active.")
+    (:meaning "defines the hierarchical relationship between certification programs and their curriculum modules"))
+
+  (class :cs-cert-itonami/CredentialIssuance
+    (:extends [:kotoba/Resource])
+    (:implements [:cs-cert-itonami/DomainGovernedArtifact])
+    (:primary-key :cs-cert-itonami/entityId)
+    (:required [:cs-cert-itonami/entityId :cs-cert-itonami/credentialId :cs-cert-itonami/issuedDate :cs-cert-itonami/expiryDate :cs-cert-itonami/isRevoked :cs-cert-itonami/issuingAuthority])
+    (:invariant "A candidate cannot have more than one active assessment session for the same certification program at any given time.")
+    (:meaning "validates that a candidate meets prerequisites before enrollment and assessment"))
+
+  (class :cs-cert-itonami/CurriculumModule
+    (:extends [:kotoba/Resource])
+    (:implements [:cs-cert-itonami/DomainGovernedArtifact])
+    (:primary-key :cs-cert-itonami/entityId)
+    (:required [:cs-cert-itonami/entityId :cs-cert-itonami/moduleCode :cs-cert-itonami/moduleTitle :cs-cert-itonami/durationHours :cs-cert-itonami/isMandatory :cs-cert-itonami/contentVersion])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A discrete learning unit within a certification program covering specific knowledge domains."))
+
+  (class :cs-cert-itonami/RenewalRequest
+    (:extends [:kotoba/Resource])
+    (:implements [:cs-cert-itonami/DomainGovernedArtifact])
+    (:primary-key :cs-cert-itonami/entityId)
+    (:required [:cs-cert-itonami/entityId :cs-cert-itonami/requestDate :cs-cert-itonami/requestedExtensionMonths :cs-cert-itonami/isApproved :cs-cert-itonami/reviewerNotes :cs-cert-itonami/feeAmount])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A request to renew or extend the validity of an existing credential."))
+
+  (relation :cs-cert-itonami/programHasModule
+    (:from :cs-cert-itonami/CertificationProgram)
+    (:to :cs-cert-itonami/CurriculumModule)
+    (:foreign-key :cs-cert-itonami/entityId))
+
+  (relation :cs-cert-itonami/candidateEnrolledInProgram
+    (:from :cs-cert-itonami/CandidateRecord)
+    (:to :cs-cert-itonami/CertificationProgram)
+    (:foreign-key :cs-cert-itonami/entityId))
+
+  (relation :cs-cert-itonami/candidateHasAssessment
+    (:from :cs-cert-itonami/CandidateRecord)
+    (:to :cs-cert-itonami/AssessmentSession)
+    (:foreign-key :cs-cert-itonami/entityId))
+
+  (relation :cs-cert-itonami/assessmentYieldsCredential
+    (:from :cs-cert-itonami/AssessmentSession)
+    (:to :cs-cert-itonami/CredentialIssuance)
+    (:foreign-key :cs-cert-itonami/entityId))
+
+  (relation :cs-cert-itonami/credentialHasRenewal
+    (:from :cs-cert-itonami/CredentialIssuance)
+    (:to :cs-cert-itonami/RenewalRequest)
+    (:foreign-key :cs-cert-itonami/entityId))
+
+  (action :cs-cert-itonami/register-candidate
+    (:target :cs-cert-itonami/CandidateRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new candidate record and initiates enrollment tracking."))
+
+  (action :cs-cert-itonami/schedule-assessment
+    (:target :cs-cert-itonami/AssessmentSession)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new assessment session linked to a candidate and program."))
+
+  (action :cs-cert-itonami/issue-credential
+    (:target :cs-cert-itonami/CredentialIssuance)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Grants a credential to a candidate upon passing the final assessment."))
+
+  (action :cs-cert-itonami/submit-renewal
+    (:target :cs-cert-itonami/RenewalRequest)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates a renewal request for an expiring credential."))
+
+  (action :cs-cert-itonami/revoke-credential
+    (:target :cs-cert-itonami/CredentialIssuance)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks an issued credential as revoked for policy violations."))
+
+)
