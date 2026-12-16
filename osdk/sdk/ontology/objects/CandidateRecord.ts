@@ -3,6 +3,8 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { CertificationProgram } from './CertificationProgram.js';
 import type { AssessmentSession } from './AssessmentSession.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,37 +20,41 @@ import type {
 
 export namespace CandidateRecord {
   export type PropertyKeys =
-    | 'assessmentCount'
-    | 'candidateName'
+    | 'admissionStatus'
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'displayName'
     | 'egressPermitted'
-    | 'enrollmentDate'
+    | 'eligibilityScore'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'organizationAffiliation'
+    | 'ontologyVerificationState'
+    | 'registrationDate'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
     readonly assessmentSessions: AssessmentSession.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly enrolledPrograms: CertificationProgram.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AssessmentCount'
+     *   display name: 'AdmissionStatus'
      */
-    readonly assessmentCount: $PropType['integer'] | undefined;
+    readonly admissionStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CandidateName'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly candidateName: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -58,15 +64,21 @@ export namespace CandidateRecord {
     /**
      *   property status: active
      *
+     *   display name: 'DisplayName'
+     */
+    readonly displayName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'EnrollmentDate'
+     *   display name: 'EligibilityScore'
      */
-    readonly enrollmentDate: $PropType['timestamp'] | undefined;
+    readonly eligibilityScore: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -88,15 +100,21 @@ export namespace CandidateRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OrganizationAffiliation'
+     *   display name: 'RegistrationDate'
      */
-    readonly organizationAffiliation: $PropType['string'] | undefined;
+    readonly registrationDate: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +157,7 @@ export interface CandidateRecord extends $ObjectTypeDefinition {
     strictProps: CandidateRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CandidateRecord';
-    description: 'An individual pursuing one or more certifications, tracking enrollment status and assessment history.';
+    description: 'A person or entity registered to pursue a certification program, carrying identity, eligibility, and admission state.';
     displayName: 'Candidate Record';
     icon: {
       type: 'blueprint';
@@ -148,14 +166,16 @@ export interface CandidateRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       assessmentSessions: $ObjectMetadata.Link<AssessmentSession, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       enrolledPrograms: $ObjectMetadata.Link<CertificationProgram, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,15 +184,15 @@ export interface CandidateRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AssessmentCount'
+       *   display name: 'AdmissionStatus'
        */
-      assessmentCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      admissionStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CandidateName'
+       *   display name: 'CanonicalTargetId'
        */
-      candidateName: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -182,15 +202,21 @@ export interface CandidateRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'DisplayName'
+       */
+      displayName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EnrollmentDate'
+       *   display name: 'EligibilityScore'
        */
-      enrollmentDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      eligibilityScore: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -212,15 +238,21 @@ export interface CandidateRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'OntologyVerificationState'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OrganizationAffiliation'
+       *   display name: 'RegistrationDate'
        */
-      organizationAffiliation: $PropertyDef<'string', 'nullable', 'single'>;
+      registrationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

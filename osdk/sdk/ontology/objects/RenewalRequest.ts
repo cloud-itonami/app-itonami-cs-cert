@@ -17,16 +17,19 @@ import type {
 
 export namespace RenewalRequest {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'decisionDate'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'feeAmount'
     | 'governanceStatus'
-    | 'isApproved'
-    | 'requestDate'
-    | 'requestedExtensionMonths'
-    | 'reviewerNotes'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'requestedExtensionDays'
+    | 'reviewerId'
+    | 'reviewStatus'
+    | 'submittedDate'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -38,9 +41,21 @@ export namespace RenewalRequest {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DecisionDate'
+     */
+    readonly decisionDate: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -62,39 +77,45 @@ export namespace RenewalRequest {
     /**
      *   property status: active
      *
-     *   display name: 'FeeAmount'
-     */
-    readonly feeAmount: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsApproved'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isApproved: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequestDate'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly requestDate: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequestedExtensionMonths'
+     *   display name: 'RequestedExtensionDays'
      */
-    readonly requestedExtensionMonths: $PropType['integer'] | undefined;
+    readonly requestedExtensionDays: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReviewerNotes'
+     *   display name: 'ReviewerId'
      */
-    readonly reviewerNotes: $PropType['string'] | undefined;
+    readonly reviewerId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReviewStatus'
+     */
+    readonly reviewStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SubmittedDate'
+     */
+    readonly submittedDate: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -146,10 +167,10 @@ export interface RenewalRequest extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       parentCredential: $ObjectMetadata.Link<CredentialIssuance, false>;
@@ -161,9 +182,21 @@ export interface RenewalRequest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DecisionDate'
+       */
+      decisionDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,39 +218,45 @@ export interface RenewalRequest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FeeAmount'
-       */
-      feeAmount: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsApproved'
+       *   display name: 'OntologyVerificationState'
        */
-      isApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequestDate'
+       *   display name: 'RepositoryAnchorId'
        */
-      requestDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequestedExtensionMonths'
+       *   display name: 'RequestedExtensionDays'
        */
-      requestedExtensionMonths: $PropertyDef<'integer', 'nullable', 'single'>;
+      requestedExtensionDays: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReviewerNotes'
+       *   display name: 'ReviewerId'
        */
-      reviewerNotes: $PropertyDef<'string', 'nullable', 'single'>;
+      reviewerId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReviewStatus'
+       */
+      reviewStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SubmittedDate'
+       */
+      submittedDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -2,115 +2,135 @@
 ; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
 ; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
 
-(ontology cloud.itonami.cscertitonami.ontology
+(ontology cloud.itonami.cscertcredentiallifecycle.ontology
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-cs-cert")
-  (:iri-base "https://itonami.cloud/ns/cs-cert-itonami#")
+  (:iri-base "https://itonami.cloud/ns/cs-cert-credential-lifecycle#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
-  (class :cs-cert-itonami/CertificationProgram
+  (class :cs-cert-credential-lifecycle/CandidateRecord
     (:extends [:kotoba/Resource])
-    (:implements [:cs-cert-itonami/DomainGovernedArtifact])
-    (:primary-key :cs-cert-itonami/entityId)
-    (:required [:cs-cert-itonami/entityId :cs-cert-itonami/programCode :cs-cert-itonami/programName :cs-cert-itonami/validityMonths :cs-cert-itonami/isActive :cs-cert-itonami/lastUpdated])
-    (:invariant "A credential must be in 'active' state before a renewal request can be submitted; revoked credentials cannot be renewed.")
-    (:meaning "governs the state transitions of a credential from issuance through renewal to revocation"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :cs-cert-credential-lifecycle/entityId)
+    (:required [:cs-cert-credential-lifecycle/entityId :cs-cert-credential-lifecycle/displayName :cs-cert-credential-lifecycle/registrationDate :cs-cert-credential-lifecycle/eligibilityScore :cs-cert-credential-lifecycle/admissionStatus])
+    (:invariant "A CandidateRecord may only transition to ADMITTED status when eligibilityScore >= 0.75 AND validationDigest is non-null AND egressPermitted")
+    (:meaning "Invariant enforcer"))
 
-  (class :cs-cert-itonami/CandidateRecord
+  (class :cs-cert-credential-lifecycle/CertificationProgram
     (:extends [:kotoba/Resource])
-    (:implements [:cs-cert-itonami/DomainGovernedArtifact])
-    (:primary-key :cs-cert-itonami/entityId)
-    (:required [:cs-cert-itonami/entityId :cs-cert-itonami/candidateName :cs-cert-itonami/organizationAffiliation :cs-cert-itonami/enrollmentDate :cs-cert-itonami/assessmentCount :cs-cert-itonami/isActive])
-    (:invariant "An assessment session score must be null until the session is marked as completed; passing threshold must be greater than zero.")
-    (:meaning "ensures that assessment sessions are properly linked to candidates and programs"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :cs-cert-credential-lifecycle/entityId)
+    (:required [:cs-cert-credential-lifecycle/entityId :cs-cert-credential-lifecycle/programName :cs-cert-credential-lifecycle/tierLevel :cs-cert-credential-lifecycle/validityPeriodDays :cs-cert-credential-lifecycle/isActive :cs-cert-credential-lifecycle/lastModified])
+    (:invariant "A CredentialIssuance is considered valid if and only if issuanceStatus equals ISSUED AND current timestamp is strictly before expiryDate AND")
+    (:meaning "Temporal constraint"))
 
-  (class :cs-cert-itonami/AssessmentSession
+  (class :cs-cert-credential-lifecycle/CurriculumModule
     (:extends [:kotoba/Resource])
-    (:implements [:cs-cert-itonami/DomainGovernedArtifact])
-    (:primary-key :cs-cert-itonami/entityId)
-    (:required [:cs-cert-itonami/entityId :cs-cert-itonami/sessionCode :cs-cert-itonami/scheduledDate :cs-cert-itonami/score :cs-cert-itonami/passingThreshold :cs-cert-itonami/isCompleted])
-    (:invariant "Every certification program must contain at least one mandatory curriculum module before it can be marked active.")
-    (:meaning "defines the hierarchical relationship between certification programs and their curriculum modules"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :cs-cert-credential-lifecycle/entityId)
+    (:required [:cs-cert-credential-lifecycle/entityId :cs-cert-credential-lifecycle/moduleName :cs-cert-credential-lifecycle/sequenceOrder :cs-cert-credential-lifecycle/passingThreshold :cs-cert-credential-lifecycle/isMandatory :cs-cert-credential-lifecycle/estimatedDurationMinutes])
+    (:invariant "An AssessmentSession may only transition to COMPLETED when sessionStatus is IN_PROGRESS AND normalizedScore >= the parent CurriculumModule's")
+    (:meaning "Pre-condition validator"))
 
-  (class :cs-cert-itonami/CredentialIssuance
+  (class :cs-cert-credential-lifecycle/AssessmentSession
     (:extends [:kotoba/Resource])
-    (:implements [:cs-cert-itonami/DomainGovernedArtifact])
-    (:primary-key :cs-cert-itonami/entityId)
-    (:required [:cs-cert-itonami/entityId :cs-cert-itonami/credentialId :cs-cert-itonami/issuedDate :cs-cert-itonami/expiryDate :cs-cert-itonami/isRevoked :cs-cert-itonami/issuingAuthority])
-    (:invariant "A candidate cannot have more than one active assessment session for the same certification program at any given time.")
-    (:meaning "validates that a candidate meets prerequisites before enrollment and assessment"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :cs-cert-credential-lifecycle/entityId)
+    (:required [:cs-cert-credential-lifecycle/entityId :cs-cert-credential-lifecycle/scheduledDate :cs-cert-credential-lifecycle/completedDate :cs-cert-credential-lifecycle/rawScore :cs-cert-credential-lifecycle/normalizedScore :cs-cert-credential-lifecycle/sessionStatus :cs-cert-credential-lifecycle/proctorId])
+    (:invariant "A RenewalRequest may only be submitted when the parent CredentialIssuance has issuanceStatus of ISSUED AND the current timestamp is within 9")
+    (:meaning "Pre-condition validator"))
 
-  (class :cs-cert-itonami/CurriculumModule
+  (class :cs-cert-credential-lifecycle/CredentialIssuance
     (:extends [:kotoba/Resource])
-    (:implements [:cs-cert-itonami/DomainGovernedArtifact])
-    (:primary-key :cs-cert-itonami/entityId)
-    (:required [:cs-cert-itonami/entityId :cs-cert-itonami/moduleCode :cs-cert-itonami/moduleTitle :cs-cert-itonami/durationHours :cs-cert-itonami/isMandatory :cs-cert-itonami/contentVersion])
-    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A discrete learning unit within a certification program covering specific knowledge domains."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :cs-cert-credential-lifecycle/entityId)
+    (:required [:cs-cert-credential-lifecycle/entityId :cs-cert-credential-lifecycle/credentialId :cs-cert-credential-lifecycle/issuedDate :cs-cert-credential-lifecycle/expiryDate :cs-cert-credential-lifecycle/issuanceStatus])
+    (:invariant "All governed artifacts must carry a non-null executionMode property; any artifact with executionMode set to VALIDATE_ONLY must have egressPe")
+    (:meaning "Policy enforcer"))
 
-  (class :cs-cert-itonami/RenewalRequest
+  (class :cs-cert-credential-lifecycle/RenewalRequest
     (:extends [:kotoba/Resource])
-    (:implements [:cs-cert-itonami/DomainGovernedArtifact])
-    (:primary-key :cs-cert-itonami/entityId)
-    (:required [:cs-cert-itonami/entityId :cs-cert-itonami/requestDate :cs-cert-itonami/requestedExtensionMonths :cs-cert-itonami/isApproved :cs-cert-itonami/reviewerNotes :cs-cert-itonami/feeAmount])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :cs-cert-credential-lifecycle/entityId)
+    (:required [:cs-cert-credential-lifecycle/entityId :cs-cert-credential-lifecycle/submittedDate :cs-cert-credential-lifecycle/requestedExtensionDays :cs-cert-credential-lifecycle/reviewStatus :cs-cert-credential-lifecycle/reviewerId :cs-cert-credential-lifecycle/decisionDate])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
     (:meaning "A request to renew or extend the validity of an existing credential."))
 
-  (relation :cs-cert-itonami/programHasModule
-    (:from :cs-cert-itonami/CertificationProgram)
-    (:to :cs-cert-itonami/CurriculumModule)
-    (:foreign-key :cs-cert-itonami/entityId))
+  (relation :cs-cert-credential-lifecycle/candidateEnrollsInProgram
+    (:from :cs-cert-credential-lifecycle/CandidateRecord)
+    (:to :cs-cert-credential-lifecycle/CertificationProgram)
+    (:foreign-key :cs-cert-credential-lifecycle/entityId))
 
-  (relation :cs-cert-itonami/candidateEnrolledInProgram
-    (:from :cs-cert-itonami/CandidateRecord)
-    (:to :cs-cert-itonami/CertificationProgram)
-    (:foreign-key :cs-cert-itonami/entityId))
+  (relation :cs-cert-credential-lifecycle/programContainsModule
+    (:from :cs-cert-credential-lifecycle/CertificationProgram)
+    (:to :cs-cert-credential-lifecycle/CurriculumModule)
+    (:foreign-key :cs-cert-credential-lifecycle/entityId))
 
-  (relation :cs-cert-itonami/candidateHasAssessment
-    (:from :cs-cert-itonami/CandidateRecord)
-    (:to :cs-cert-itonami/AssessmentSession)
-    (:foreign-key :cs-cert-itonami/entityId))
+  (relation :cs-cert-credential-lifecycle/candidateCompletesAssessment
+    (:from :cs-cert-credential-lifecycle/CandidateRecord)
+    (:to :cs-cert-credential-lifecycle/AssessmentSession)
+    (:foreign-key :cs-cert-credential-lifecycle/entityId))
 
-  (relation :cs-cert-itonami/assessmentYieldsCredential
-    (:from :cs-cert-itonami/AssessmentSession)
-    (:to :cs-cert-itonami/CredentialIssuance)
-    (:foreign-key :cs-cert-itonami/entityId))
+  (relation :cs-cert-credential-lifecycle/assessmentYieldsCredential
+    (:from :cs-cert-credential-lifecycle/AssessmentSession)
+    (:to :cs-cert-credential-lifecycle/CredentialIssuance)
+    (:foreign-key :cs-cert-credential-lifecycle/entityId))
 
-  (relation :cs-cert-itonami/credentialHasRenewal
-    (:from :cs-cert-itonami/CredentialIssuance)
-    (:to :cs-cert-itonami/RenewalRequest)
-    (:foreign-key :cs-cert-itonami/entityId))
+  (relation :cs-cert-credential-lifecycle/credentialHasRenewal
+    (:from :cs-cert-credential-lifecycle/CredentialIssuance)
+    (:to :cs-cert-credential-lifecycle/RenewalRequest)
+    (:foreign-key :cs-cert-credential-lifecycle/entityId))
 
-  (action :cs-cert-itonami/register-candidate
-    (:target :cs-cert-itonami/CandidateRecord)
+  (cross-relation :cs-cert-credential-lifecycle/csCertCredentialLifecycleToRepositoryAnchor
+    (:from :cs-cert-credential-lifecycle/CandidateRecord)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :cs-cert-credential-lifecycle/repositoryAnchorId))
+
+  (cross-relation :cs-cert-credential-lifecycle/csCertCredentialLifecycleToCanonicalParent
+    (:from :cs-cert-credential-lifecycle/CandidateRecord)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :cs-cert-credential-lifecycle/canonicalTargetId))
+
+  (action :cs-cert-credential-lifecycle/register-candidate
+    (:target :cs-cert-credential-lifecycle/CandidateRecord)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Creates a new candidate record and initiates enrollment tracking."))
+    (:meaning "Creates a new candidate record, validates prerequisite eligibility, and computes the initial admission status and validation digest."))
 
-  (action :cs-cert-itonami/schedule-assessment
-    (:target :cs-cert-itonami/AssessmentSession)
+  (action :cs-cert-credential-lifecycle/schedule-assessment
+    (:target :cs-cert-credential-lifecycle/AssessmentSession)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Creates a new assessment session linked to a candidate and program."))
+    (:meaning "Schedules a new assessment session for an admitted candidate against a specific certification program, assigning a proctor and setting the scheduled date."))
 
-  (action :cs-cert-itonami/issue-credential
-    (:target :cs-cert-itonami/CredentialIssuance)
+  (action :cs-cert-credential-lifecycle/issue-credential
+    (:target :cs-cert-credential-lifecycle/CredentialIssuance)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Grants a credential to a candidate upon passing the final assessment."))
+    (:meaning "Issues a credential to a candidate upon successful assessment completion, computing the expiry date from the program's validity period and binding the validation digest."))
 
-  (action :cs-cert-itonami/submit-renewal
-    (:target :cs-cert-itonami/RenewalRequest)
+  (action :cs-cert-credential-lifecycle/submit-renewal
+    (:target :cs-cert-credential-lifecycle/RenewalRequest)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Initiates a renewal request for an expiring credential."))
+    (:meaning "Submits a renewal request for an existing credential, validating that the credential is within the renewal window and not already revoked."))
 
-  (action :cs-cert-itonami/revoke-credential
-    (:target :cs-cert-itonami/CredentialIssuance)
+  (action :cs-cert-credential-lifecycle/revoke-credential
+    (:target :cs-cert-credential-lifecycle/CredentialIssuance)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Marks an issued credential as revoked for policy violations."))
+    (:meaning "Revokes an active credential, updating its issuance status and blocking further egress under the Green-Cross ADR-2608130100 posture."))
 
 )
