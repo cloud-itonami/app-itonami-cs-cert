@@ -1,18 +1,18 @@
 {
   "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cs-cert-v1",
   "ontologyApiName": "cloudItonamiAppItonamiCsCert",
-  "ontologySha256": "980ae17ebfdfcc3d5ef2a9881454d2e8755bdd8ea2001a117da91983c13a7b67",
-  "ontologyMetadataSha256": "7d2826feb3c04dd2f3bf50906c9f75abfb454a1044bac79e35f60cd80ce4500e",
-  "sdkTreeSha256": "7d5d86851e27447dc88bc9d9f9aedc97fd30cef83277237da7aedf455261d2f8",
-  "fileCount": 19,
+  "ontologySha256": "6034fb0a78d4997c49058b22dd8f8dc7af564eeddfe6f877fa6036146eac92b4",
+  "ontologyMetadataSha256": "1a1a267221e47e752e5be80554bb6ce2e8f8128fb4a0147aa7d08c3ffdff0109",
+  "sdkTreeSha256": "bedd077d2cdc30bbdbb6acd894e937b2dcca68ab8cdd9734aebdedacbaf4d4fe",
+  "fileCount": 21,
   "files": [
     {
       "path": "sdk/OntologyMetadata.ts",
-      "sha256": "7286b55e1f73c0b48bbd0fbd9230a5e3fdffc9393a54f9ee89e07ef1f710b4eb"
+      "sha256": "4260ea6eadf3493ae7d2243539c95d2f22bbc44c39f46ef04237b8c86456b6cf"
     },
     {
       "path": "sdk/index.ts",
-      "sha256": "a4fc29a4c7d1dd581fcafbfdb738e0363629d628105eea28029bc0b85a8e1edb"
+      "sha256": "e2b8770dc0bd114fac4162322d033ad09672bb1002c4cf41584e456a22253996"
     },
     {
       "path": "sdk/ontology/actions.ts",
@@ -20,23 +20,23 @@
     },
     {
       "path": "sdk/ontology/actions/issueCredential.ts",
-      "sha256": "e7a25d740f42dac24dfe02b1820f94156dc4afca06ccc60455ddcb39d66a7577"
+      "sha256": "c6f342dba014e342f97bdd722f52adc2f1bc3c3488affdad7d867c948014479b"
     },
     {
       "path": "sdk/ontology/actions/registerCandidate.ts",
-      "sha256": "ec0a483052fd85e8cc7cd204e172c1f20feb42cfe8da8ae6cb4c6a666933ba7c"
+      "sha256": "210ec96cf4a16634a3914e99ef78edf36762e94a599e5dc985c9f58ca687c757"
     },
     {
       "path": "sdk/ontology/actions/revokeCredential.ts",
-      "sha256": "4e66063c2035b4a24ee8e6aad1208aaef37532c3aa1fc516a5c1e547d378837d"
+      "sha256": "eafcd221b45d39d04bc4fa105ac45de30a3d14ba65bef0baa717cc48887f767e"
     },
     {
       "path": "sdk/ontology/actions/scheduleAssessment.ts",
-      "sha256": "43c8e914bcc4d2324009b978513adfb993bae6246ad1d64578ca562da5d12c11"
+      "sha256": "b4941fd7d98e0180e506dcee36179a364aa8ef187ecb1fc01ac66b0faa77b951"
     },
     {
       "path": "sdk/ontology/actions/submitRenewal.ts",
-      "sha256": "a470491dc02f647f9259a2a004fb3320bbfa9250f279410fe644206095873ae9"
+      "sha256": "22d516bb3ee05bc617a6204d8f418378d20e62e5c579cdcb1464927c678950e9"
     },
     {
       "path": "sdk/ontology/agents.ts",
@@ -48,35 +48,43 @@
     },
     {
       "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
-      "sha256": "115780ad905713f0c9c8481c333bd14ef71ba282d6d4259e97af0925b477baec"
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
     },
     {
       "path": "sdk/ontology/objects.ts",
-      "sha256": "edbe362afa61ee1f58ed506d5c63ac948996eff8a481bc0523f782347b09adf7"
+      "sha256": "063c175514c278b9dbf6f33f359ef128a44aba5289ed4694388b2398b55bd9ec"
     },
     {
       "path": "sdk/ontology/objects/AssessmentSession.ts",
-      "sha256": "6ad82d58a286e04e728f44619fb5cacfa22531ed590f2b2002661905750d9219"
+      "sha256": "6dfdc82704aaa0549ec4aa0850d64f7fc36ce0d777152b4f5bc56c006a71fa5e"
     },
     {
       "path": "sdk/ontology/objects/CandidateRecord.ts",
-      "sha256": "ebbefa2eb01c65c6bcc1798dabf446ddfeb74df60d1d36eb40e35ccadc4faf2e"
+      "sha256": "7c1d1213496fefaf90728cbcaca5e96f8ef7f11f79bf70488d558806cfba4cd7"
     },
     {
       "path": "sdk/ontology/objects/CertificationProgram.ts",
-      "sha256": "8b51500075c76ce4d2e4d60555cf82fbfbddda258facd4a8642c5bc7dd2beea5"
+      "sha256": "555abeb8dad9c73f2f0c18ed3550ed6fdadc5599b2c1353cf115dadf17dc87d1"
     },
     {
       "path": "sdk/ontology/objects/CredentialIssuance.ts",
-      "sha256": "0e72da5277e997e690f9eda5650cb850b21c3c9e9aec4cec5c3c47b340274700"
+      "sha256": "62c5543502bd2ff6077d08a7d1798ce72698bcb5bd92a690eb09b9b3ca670ce6"
     },
     {
       "path": "sdk/ontology/objects/CurriculumModule.ts",
-      "sha256": "cbd93942d169627e750b1b090a3c19bcf927b3c17e36614b6b133f7c82538631"
+      "sha256": "f174c668229b339fd33d8812ee0b01134cd37b4f22af7ea7977e1b351bae6537"
     },
     {
       "path": "sdk/ontology/objects/RenewalRequest.ts",
-      "sha256": "3c8b78ace67fc5f409dcd5b2f0338765b8d289479778af888e5ed1a49247083d"
+      "sha256": "742de16a3f3878b309b59dc7ccda0f9ea31ef970586966cf43a47b4ff7b17df2"
+    },
+    {
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "d07484cc4f9e4bc2b379b82dfae9d9811bcc5fc9e98469ecf28929965176fb91"
+    },
+    {
+      "path": "sdk/ontology/objects/SekaiShushuDomain.ts",
+      "sha256": "dda8d63af8d64088bc4f88dbf6a1264264104261ccd96830da9a4a96fe7706e2"
     },
     {
       "path": "sdk/ontology/queries.ts",

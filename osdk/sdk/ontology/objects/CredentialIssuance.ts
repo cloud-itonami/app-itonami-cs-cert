@@ -18,6 +18,7 @@ import type {
 
 export namespace CredentialIssuance {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'credentialId'
     | 'egressPermitted'
@@ -25,9 +26,10 @@ export namespace CredentialIssuance {
     | 'executionMode'
     | 'expiryDate'
     | 'governanceStatus'
-    | 'isRevoked'
+    | 'issuanceStatus'
     | 'issuedDate'
-    | 'issuingAuthority'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -37,6 +39,12 @@ export namespace CredentialIssuance {
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -82,9 +90,9 @@ export namespace CredentialIssuance {
     /**
      *   property status: active
      *
-     *   display name: 'IsRevoked'
+     *   display name: 'IssuanceStatus'
      */
-    readonly isRevoked: $PropType['boolean'] | undefined;
+    readonly issuanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -94,9 +102,15 @@ export namespace CredentialIssuance {
     /**
      *   property status: active
      *
-     *   display name: 'IssuingAuthority'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly issuingAuthority: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +153,7 @@ export interface CredentialIssuance extends $ObjectTypeDefinition {
     strictProps: CredentialIssuance.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CredentialIssuance';
-    description: 'A formal credential granted to a candidate upon successful completion of a certification program.';
+    description: 'An issued credential record linking a candidate to a certification program, with validity tracking.';
     displayName: 'Credential Issuance';
     icon: {
       type: 'blueprint';
@@ -148,10 +162,10 @@ export interface CredentialIssuance extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       renewalRequests: $ObjectMetadata.Link<RenewalRequest, true>;
@@ -161,6 +175,12 @@ export interface CredentialIssuance extends $ObjectTypeDefinition {
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,9 +226,9 @@ export interface CredentialIssuance extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsRevoked'
+       *   display name: 'IssuanceStatus'
        */
-      isRevoked: $PropertyDef<'boolean', 'nullable', 'single'>;
+      issuanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -218,9 +238,15 @@ export interface CredentialIssuance extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IssuingAuthority'
+       *   display name: 'OntologyVerificationState'
        */
-      issuingAuthority: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

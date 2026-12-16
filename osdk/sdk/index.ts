@@ -16,6 +16,8 @@ export {
   CertificationProgram,
   CredentialIssuance,
   CurriculumModule,
+  RepositoryAnchor,
+  SekaiShushuDomain,
   RenewalRequest,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';

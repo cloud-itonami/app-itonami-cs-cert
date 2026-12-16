@@ -18,16 +18,20 @@ import type {
 
 export namespace AssessmentSession {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'completedDate'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isCompleted'
-    | 'passingThreshold'
+    | 'normalizedScore'
+    | 'ontologyVerificationState'
+    | 'proctorId'
+    | 'rawScore'
+    | 'repositoryAnchorId'
     | 'scheduledDate'
-    | 'score'
-    | 'sessionCode'
+    | 'sessionStatus'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -37,6 +41,18 @@ export namespace AssessmentSession {
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CompletedDate'
+     */
+    readonly completedDate: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -70,15 +86,33 @@ export namespace AssessmentSession {
     /**
      *   property status: active
      *
-     *   display name: 'IsCompleted'
+     *   display name: 'NormalizedScore'
      */
-    readonly isCompleted: $PropType['boolean'] | undefined;
+    readonly normalizedScore: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PassingThreshold'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly passingThreshold: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ProctorId'
+     */
+    readonly proctorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RawScore'
+     */
+    readonly rawScore: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -88,15 +122,9 @@ export namespace AssessmentSession {
     /**
      *   property status: active
      *
-     *   display name: 'Score'
+     *   display name: 'SessionStatus'
      */
-    readonly score: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'SessionCode'
-     */
-    readonly sessionCode: $PropType['string'] | undefined;
+    readonly sessionStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +167,7 @@ export interface AssessmentSession extends $ObjectTypeDefinition {
     strictProps: AssessmentSession.StrictProps;
     requiredProps: 'entityId';
     apiName: 'AssessmentSession';
-    description: 'A scheduled or completed examination event linked to a candidate and certification program.';
+    description: 'A scheduled or completed assessment attempt by a candidate against a certification program.';
     displayName: 'Assessment Session';
     icon: {
       type: 'blueprint';
@@ -148,10 +176,10 @@ export interface AssessmentSession extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       candidate: $ObjectMetadata.Link<CandidateRecord, false>;
@@ -161,6 +189,18 @@ export interface AssessmentSession extends $ObjectTypeDefinition {
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CompletedDate'
+       */
+      completedDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -194,15 +234,33 @@ export interface AssessmentSession extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsCompleted'
+       *   display name: 'NormalizedScore'
        */
-      isCompleted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      normalizedScore: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PassingThreshold'
+       *   display name: 'OntologyVerificationState'
        */
-      passingThreshold: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ProctorId'
+       */
+      proctorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RawScore'
+       */
+      rawScore: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -212,15 +270,9 @@ export interface AssessmentSession extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Score'
+       *   display name: 'SessionStatus'
        */
-      score: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SessionCode'
-       */
-      sessionCode: $PropertyDef<'string', 'nullable', 'single'>;
+      sessionStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

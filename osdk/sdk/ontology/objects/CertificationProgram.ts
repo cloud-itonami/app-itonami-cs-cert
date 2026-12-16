@@ -1,8 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CurriculumModule } from './CurriculumModule.js';
 import type { CandidateRecord } from './CandidateRecord.js';
+import type { CurriculumModule } from './CurriculumModule.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,18 +18,21 @@ import type {
 
 export namespace CertificationProgram {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isActive'
-    | 'lastUpdated'
-    | 'programCode'
+    | 'lastModified'
+    | 'ontologyVerificationState'
     | 'programName'
+    | 'repositoryAnchorId'
+    | 'tierLevel'
     | 'updatedAt'
     | 'validationDigest'
-    | 'validityMonths';
+    | 'validityPeriodDays';
 
   export interface Links {
     readonly curriculumModules: CurriculumModule.ObjectSet;
@@ -37,6 +40,12 @@ export namespace CertificationProgram {
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -76,21 +85,33 @@ export namespace CertificationProgram {
     /**
      *   property status: active
      *
-     *   display name: 'LastUpdated'
+     *   display name: 'LastModified'
      */
-    readonly lastUpdated: $PropType['timestamp'] | undefined;
+    readonly lastModified: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProgramCode'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly programCode: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ProgramName'
      */
     readonly programName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TierLevel'
+     */
+    readonly tierLevel: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -106,9 +127,9 @@ export namespace CertificationProgram {
     /**
      *   property status: active
      *
-     *   display name: 'ValidityMonths'
+     *   display name: 'ValidityPeriodDays'
      */
-    readonly validityMonths: $PropType['integer'] | undefined;
+    readonly validityPeriodDays: $PropType['integer'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -139,7 +160,7 @@ export interface CertificationProgram extends $ObjectTypeDefinition {
     strictProps: CertificationProgram.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CertificationProgram';
-    description: 'A structured certification track offered by Itonami, defining scope, prerequisites, and validity period.';
+    description: 'A structured certification track comprising curriculum modules, assessment criteria, and credential tiers.';
     displayName: 'Certification Program';
     icon: {
       type: 'blueprint';
@@ -148,10 +169,10 @@ export interface CertificationProgram extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       curriculumModules: $ObjectMetadata.Link<CurriculumModule, true>;
@@ -161,6 +182,12 @@ export interface CertificationProgram extends $ObjectTypeDefinition {
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,21 +227,33 @@ export interface CertificationProgram extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastUpdated'
+       *   display name: 'LastModified'
        */
-      lastUpdated: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      lastModified: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProgramCode'
+       *   display name: 'OntologyVerificationState'
        */
-      programCode: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ProgramName'
        */
       programName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TierLevel'
+       */
+      tierLevel: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,9 +269,9 @@ export interface CertificationProgram extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ValidityMonths'
+       *   display name: 'ValidityPeriodDays'
        */
-      validityMonths: $PropertyDef<'integer', 'nullable', 'single'>;
+      validityPeriodDays: $PropertyDef<'integer', 'nullable', 'single'>;
     };
     rid: 'ri.CertificationProgram';
     status: 'ACTIVE';

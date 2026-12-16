@@ -2,7 +2,7 @@
   "actionTypes": {
     "issue-credential": {
       "apiName": "issue-credential",
-      "description": "Grants a credential to a candidate upon passing the final assessment.",
+      "description": "Issues a credential to a candidate upon successful assessment completion, computing the expiry date from the program's validity period and binding the validation digest.",
       "displayName": "Issue Credential",
       "operations": [
         {
@@ -11,6 +11,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -118,12 +127,12 @@
             }
           }
         },
-        "isRevoked": {
+        "issuanceStatus": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsRevoked",
+          "displayName": "IssuanceStatus",
           "required": false,
           "typeClasses": []
         },
@@ -136,12 +145,21 @@
           "required": true,
           "typeClasses": []
         },
-        "issuingAuthority": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "IssuingAuthority",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -169,7 +187,7 @@
     },
     "register-candidate": {
       "apiName": "register-candidate",
-      "description": "Creates a new candidate record and initiates enrollment tracking.",
+      "description": "Creates a new candidate record, validates prerequisite eligibility, and computes the initial admission status and validation digest.",
       "displayName": "Register Candidate",
       "operations": [
         {
@@ -178,22 +196,22 @@
         }
       ],
       "parameters": {
-        "assessmentCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "AssessmentCount",
-          "required": false,
-          "typeClasses": []
-        },
-        "candidateName": {
+        "admissionStatus": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CandidateName",
-          "required": true,
+          "displayName": "AdmissionStatus",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -202,6 +220,15 @@
           },
           "description": "",
           "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "displayName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DisplayName",
           "required": true,
           "typeClasses": []
         },
@@ -214,12 +241,12 @@
           "required": true,
           "typeClasses": []
         },
-        "enrollmentDate": {
+        "eligibilityScore": {
           "dataType": {
-            "type": "timestamp"
+            "type": "double"
           },
           "description": "",
-          "displayName": "EnrollmentDate",
+          "displayName": "EligibilityScore",
           "required": true,
           "typeClasses": []
         },
@@ -294,22 +321,31 @@
             }
           }
         },
-        "isActive": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsActive",
-          "required": false,
-          "typeClasses": []
-        },
-        "organizationAffiliation": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "OrganizationAffiliation",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "registrationDate": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "RegistrationDate",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -336,7 +372,7 @@
     },
     "revoke-credential": {
       "apiName": "revoke-credential",
-      "description": "Marks an issued credential as revoked for policy violations.",
+      "description": "Revokes an active credential, updating its issuance status and blocking further egress under the Green-Cross ADR-2608130100 posture.",
       "displayName": "Revoke Credential",
       "operations": [
         {
@@ -345,6 +381,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -452,12 +497,12 @@
             }
           }
         },
-        "isRevoked": {
+        "issuanceStatus": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsRevoked",
+          "displayName": "IssuanceStatus",
           "required": false,
           "typeClasses": []
         },
@@ -470,12 +515,21 @@
           "required": true,
           "typeClasses": []
         },
-        "issuingAuthority": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "IssuingAuthority",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -503,7 +557,7 @@
     },
     "schedule-assessment": {
       "apiName": "schedule-assessment",
-      "description": "Creates a new assessment session linked to a candidate and program.",
+      "description": "Schedules a new assessment session for an admitted candidate against a specific certification program, assigning a proctor and setting the scheduled date.",
       "displayName": "Schedule Assessment",
       "operations": [
         {
@@ -512,6 +566,24 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "completedDate": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CompletedDate",
+          "required": true,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -601,21 +673,48 @@
             }
           }
         },
-        "isCompleted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsCompleted",
-          "required": false,
-          "typeClasses": []
-        },
-        "passingThreshold": {
+        "normalizedScore": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "PassingThreshold",
+          "displayName": "NormalizedScore",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "proctorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ProctorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "rawScore": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "RawScore",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -628,22 +727,13 @@
           "required": true,
           "typeClasses": []
         },
-        "score": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "Score",
-          "required": true,
-          "typeClasses": []
-        },
-        "sessionCode": {
+        "sessionStatus": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SessionCode",
-          "required": true,
+          "displayName": "SessionStatus",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -670,7 +760,7 @@
     },
     "submit-renewal": {
       "apiName": "submit-renewal",
-      "description": "Initiates a renewal request for an expiring credential.",
+      "description": "Submits a renewal request for an existing credential, validating that the credential is within the renewal window and not already revoked.",
       "displayName": "Submit Renewal",
       "operations": [
         {
@@ -679,6 +769,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -686,6 +785,15 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
+          "typeClasses": []
+        },
+        "decisionDate": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "DecisionDate",
+          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -733,15 +841,6 @@
             }
           }
         },
-        "feeAmount": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "FeeAmount",
-          "required": false,
-          "typeClasses": []
-        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -777,40 +876,58 @@
             }
           }
         },
-        "isApproved": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsApproved",
-          "required": true,
-          "typeClasses": []
-        },
-        "requestDate": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "RequestDate",
-          "required": true,
-          "typeClasses": []
-        },
-        "requestedExtensionMonths": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "RequestedExtensionMonths",
-          "required": true,
-          "typeClasses": []
-        },
-        "reviewerNotes": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ReviewerNotes",
+          "displayName": "OntologyVerificationState",
           "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "requestedExtensionDays": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "RequestedExtensionDays",
+          "required": true,
+          "typeClasses": []
+        },
+        "reviewStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ReviewStatus",
+          "required": true,
+          "typeClasses": []
+        },
+        "reviewerId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ReviewerId",
+          "required": false,
+          "typeClasses": []
+        },
+        "submittedDate": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "SubmittedDate",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -838,117 +955,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-cs-cert under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "AssessmentSession": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -961,7 +1070,7 @@
           "cardinality": "ONE",
           "displayName": "candidate",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.CandidateRecord.candidate-has-assessment.AssessmentSession",
+          "linkTypeRid": "ri.CandidateRecord.candidate-completes-assessment.AssessmentSession",
           "objectTypeApiName": "CandidateRecord",
           "status": "ACTIVE"
         },
@@ -978,7 +1087,7 @@
         "aliases": [],
         "apiName": "AssessmentSession",
         "datasources": [],
-        "description": "A scheduled or completed examination event linked to a candidate and certification program.",
+        "description": "A scheduled or completed assessment attempt by a candidate against a certification program.",
         "displayName": "Assessment Session",
         "icon": {
           "color": "#2D72D2",
@@ -988,6 +1097,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.AssessmentSession.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "completedDate": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CompletedDate",
+            "rid": "ri.AssessmentSession.completedDate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1048,24 +1181,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isCompleted": {
+          "normalizedScore": {
             "dataType": {
-              "type": "boolean"
+              "type": "double"
             },
-            "displayName": "IsCompleted",
-            "rid": "ri.AssessmentSession.isCompleted",
+            "displayName": "NormalizedScore",
+            "rid": "ri.AssessmentSession.normalizedScore",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "passingThreshold": {
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.AssessmentSession.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "proctorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ProctorId",
+            "rid": "ri.AssessmentSession.proctorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "rawScore": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "PassingThreshold",
-            "rid": "ri.AssessmentSession.passingThreshold",
+            "displayName": "RawScore",
+            "rid": "ri.AssessmentSession.rawScore",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.AssessmentSession.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1084,24 +1253,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "score": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "Score",
-            "rid": "ri.AssessmentSession.score",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "sessionCode": {
+          "sessionStatus": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SessionCode",
-            "rid": "ri.AssessmentSession.sessionCode",
+            "displayName": "SessionStatus",
+            "rid": "ri.AssessmentSession.sessionStatus",
             "status": {
               "type": "active"
             },
@@ -1142,7 +1299,7 @@
     "CandidateRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1154,7 +1311,7 @@
           "apiName": "enrolledPrograms",
           "cardinality": "MANY",
           "displayName": "enrolledPrograms",
-          "linkTypeRid": "ri.CandidateRecord.candidate-enrolled-in-program.CertificationProgram",
+          "linkTypeRid": "ri.CandidateRecord.candidate-enrolls-in-program.CertificationProgram",
           "objectTypeApiName": "CertificationProgram",
           "status": "ACTIVE"
         },
@@ -1162,8 +1319,26 @@
           "apiName": "assessmentSessions",
           "cardinality": "MANY",
           "displayName": "assessmentSessions",
-          "linkTypeRid": "ri.CandidateRecord.candidate-has-assessment.AssessmentSession",
+          "linkTypeRid": "ri.CandidateRecord.candidate-completes-assessment.AssessmentSession",
           "objectTypeApiName": "AssessmentSession",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.cs-cert-credential-lifecycle-to-repository-anchor.CandidateRecord",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.cs-cert-credential-lifecycle-to-canonical-parent.CandidateRecord",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1171,7 +1346,7 @@
         "aliases": [],
         "apiName": "CandidateRecord",
         "datasources": [],
-        "description": "An individual pursuing one or more certifications, tracking enrollment status and assessment history.",
+        "description": "A person or entity registered to pursue a certification program, carrying identity, eligibility, and admission state.",
         "displayName": "Candidate Record",
         "icon": {
           "color": "#2D72D2",
@@ -1181,24 +1356,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "assessmentCount": {
+          "admissionStatus": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "AssessmentCount",
-            "rid": "ri.CandidateRecord.assessmentCount",
+            "displayName": "AdmissionStatus",
+            "rid": "ri.CandidateRecord.admissionStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "candidateName": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CandidateName",
-            "rid": "ri.CandidateRecord.candidateName",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CandidateRecord.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1217,6 +1392,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "displayName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DisplayName",
+            "rid": "ri.CandidateRecord.displayName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "egressPermitted": {
             "dataType": {
               "type": "boolean"
@@ -1229,12 +1416,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "enrollmentDate": {
+          "eligibilityScore": {
             "dataType": {
-              "type": "timestamp"
+              "type": "double"
             },
-            "displayName": "EnrollmentDate",
-            "rid": "ri.CandidateRecord.enrollmentDate",
+            "displayName": "EligibilityScore",
+            "rid": "ri.CandidateRecord.eligibilityScore",
             "status": {
               "type": "active"
             },
@@ -1277,24 +1464,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsActive",
-            "rid": "ri.CandidateRecord.isActive",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CandidateRecord.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "organizationAffiliation": {
+          "registrationDate": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "RegistrationDate",
+            "rid": "ri.CandidateRecord.registrationDate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "OrganizationAffiliation",
-            "rid": "ri.CandidateRecord.organizationAffiliation",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CandidateRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1335,7 +1534,7 @@
     "CertificationProgram": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1344,20 +1543,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "curriculumModules",
-          "cardinality": "MANY",
-          "displayName": "curriculumModules",
-          "linkTypeRid": "ri.CertificationProgram.program-has-module.CurriculumModule",
-          "objectTypeApiName": "CurriculumModule",
-          "status": "ACTIVE"
-        },
-        {
           "apiName": "enrolledCandidates",
           "cardinality": "ONE",
           "displayName": "enrolledCandidates",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.CandidateRecord.candidate-enrolled-in-program.CertificationProgram",
+          "linkTypeRid": "ri.CandidateRecord.candidate-enrolls-in-program.CertificationProgram",
           "objectTypeApiName": "CandidateRecord",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "curriculumModules",
+          "cardinality": "MANY",
+          "displayName": "curriculumModules",
+          "linkTypeRid": "ri.CertificationProgram.program-contains-module.CurriculumModule",
+          "objectTypeApiName": "CurriculumModule",
           "status": "ACTIVE"
         }
       ],
@@ -1365,7 +1564,7 @@
         "aliases": [],
         "apiName": "CertificationProgram",
         "datasources": [],
-        "description": "A structured certification track offered by Itonami, defining scope, prerequisites, and validity period.",
+        "description": "A structured certification track comprising curriculum modules, assessment criteria, and credential tiers.",
         "displayName": "Certification Program",
         "icon": {
           "color": "#2D72D2",
@@ -1375,6 +1574,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CertificationProgram.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1447,24 +1658,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastUpdated": {
+          "lastModified": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastUpdated",
-            "rid": "ri.CertificationProgram.lastUpdated",
+            "displayName": "LastModified",
+            "rid": "ri.CertificationProgram.lastModified",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "programCode": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ProgramCode",
-            "rid": "ri.CertificationProgram.programCode",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CertificationProgram.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1477,6 +1688,30 @@
             },
             "displayName": "ProgramName",
             "rid": "ri.CertificationProgram.programName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CertificationProgram.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "tierLevel": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "TierLevel",
+            "rid": "ri.CertificationProgram.tierLevel",
             "status": {
               "type": "active"
             },
@@ -1507,12 +1742,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "validityMonths": {
+          "validityPeriodDays": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "ValidityMonths",
-            "rid": "ri.CertificationProgram.validityMonths",
+            "displayName": "ValidityPeriodDays",
+            "rid": "ri.CertificationProgram.validityPeriodDays",
             "status": {
               "type": "active"
             },
@@ -1529,7 +1764,7 @@
     "CredentialIssuance": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1559,7 +1794,7 @@
         "aliases": [],
         "apiName": "CredentialIssuance",
         "datasources": [],
-        "description": "A formal credential granted to a candidate upon successful completion of a certification program.",
+        "description": "An issued credential record linking a candidate to a certification program, with validity tracking.",
         "displayName": "Credential Issuance",
         "icon": {
           "color": "#2D72D2",
@@ -1569,6 +1804,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CredentialIssuance.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1653,12 +1900,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isRevoked": {
+          "issuanceStatus": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsRevoked",
-            "rid": "ri.CredentialIssuance.isRevoked",
+            "displayName": "IssuanceStatus",
+            "rid": "ri.CredentialIssuance.issuanceStatus",
             "status": {
               "type": "active"
             },
@@ -1677,12 +1924,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "issuingAuthority": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "IssuingAuthority",
-            "rid": "ri.CredentialIssuance.issuingAuthority",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CredentialIssuance.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CredentialIssuance.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1723,7 +1982,7 @@
     "CurriculumModule": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1736,7 +1995,7 @@
           "cardinality": "ONE",
           "displayName": "parentProgram",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.CertificationProgram.program-has-module.CurriculumModule",
+          "linkTypeRid": "ri.CertificationProgram.program-contains-module.CurriculumModule",
           "objectTypeApiName": "CertificationProgram",
           "status": "ACTIVE"
         }
@@ -1745,7 +2004,7 @@
         "aliases": [],
         "apiName": "CurriculumModule",
         "datasources": [],
-        "description": "A discrete learning unit within a certification program covering specific knowledge domains.",
+        "description": "An individual learning or assessment module within a certification program.",
         "displayName": "Curriculum Module",
         "icon": {
           "color": "#2D72D2",
@@ -1755,12 +2014,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "contentVersion": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ContentVersion",
-            "rid": "ri.CurriculumModule.contentVersion",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CurriculumModule.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1773,18 +2032,6 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.CurriculumModule.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "durationHours": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "DurationHours",
-            "rid": "ri.CurriculumModule.durationHours",
             "status": {
               "type": "active"
             },
@@ -1809,6 +2056,18 @@
             },
             "displayName": "EntityId",
             "rid": "ri.CurriculumModule.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "estimatedDurationMinutes": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "EstimatedDurationMinutes",
+            "rid": "ri.CurriculumModule.estimatedDurationMinutes",
             "status": {
               "type": "active"
             },
@@ -1851,24 +2110,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "moduleCode": {
+          "moduleName": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ModuleCode",
-            "rid": "ri.CurriculumModule.moduleCode",
+            "displayName": "ModuleName",
+            "rid": "ri.CurriculumModule.moduleName",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "moduleTitle": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ModuleTitle",
-            "rid": "ri.CurriculumModule.moduleTitle",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CurriculumModule.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "passingThreshold": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "PassingThreshold",
+            "rid": "ri.CurriculumModule.passingThreshold",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CurriculumModule.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sequenceOrder": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "SequenceOrder",
+            "rid": "ri.CurriculumModule.sequenceOrder",
             "status": {
               "type": "active"
             },
@@ -1909,7 +2204,7 @@
     "RenewalRequest": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1941,12 +2236,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.RenewalRequest.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.RenewalRequest.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "decisionDate": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "DecisionDate",
+            "rid": "ri.RenewalRequest.decisionDate",
             "status": {
               "type": "active"
             },
@@ -1989,18 +2308,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "feeAmount": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "FeeAmount",
-            "rid": "ri.RenewalRequest.feeAmount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -2013,48 +2320,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isApproved": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsApproved",
-            "rid": "ri.RenewalRequest.isApproved",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "requestDate": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "RequestDate",
-            "rid": "ri.RenewalRequest.requestDate",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "requestedExtensionMonths": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "RequestedExtensionMonths",
-            "rid": "ri.RenewalRequest.requestedExtensionMonths",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "reviewerNotes": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ReviewerNotes",
-            "rid": "ri.RenewalRequest.reviewerNotes",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.RenewalRequest.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.RenewalRequest.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "requestedExtensionDays": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "RequestedExtensionDays",
+            "rid": "ri.RenewalRequest.requestedExtensionDays",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reviewStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ReviewStatus",
+            "rid": "ri.RenewalRequest.reviewStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reviewerId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ReviewerId",
+            "rid": "ri.RenewalRequest.reviewerId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "submittedDate": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "SubmittedDate",
+            "rid": "ri.RenewalRequest.submittedDate",
             "status": {
               "type": "active"
             },
@@ -2091,54 +2422,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "csCertCredentialLifecycleGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "csCertCredentialLifecycleGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.cs-cert-credential-lifecycle-to-repository-anchor.CandidateRecord",
+          "objectTypeApiName": "CandidateRecord",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "csCertCredentialLifecycleDomainItems",
+          "cardinality": "MANY",
+          "displayName": "csCertCredentialLifecycleDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.cs-cert-credential-lifecycle-to-canonical-parent.CandidateRecord",
+          "objectTypeApiName": "CandidateRecord",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiCsCert",
-    "description": "Ontology for managing certification programs, candidate assessments, and credential issuance within the Itonami cloud services platform.",
-    "displayName": "Itonami Certification Service",
+    "description": "Ontology governing the end-to-end certification credential lifecycle for ITonami cloud infrastructure operators, from candidate registration through assessment, issuance, renewal, and revocation.",
+    "displayName": "ITonami Certification Credential Lifecycle",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cs-cert-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

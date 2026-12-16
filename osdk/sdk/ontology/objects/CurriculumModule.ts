@@ -17,16 +17,19 @@ import type {
 
 export namespace CurriculumModule {
   export type PropertyKeys =
-    | 'contentVersion'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'durationHours'
     | 'egressPermitted'
     | 'entityId'
+    | 'estimatedDurationMinutes'
     | 'executionMode'
     | 'governanceStatus'
     | 'isMandatory'
-    | 'moduleCode'
-    | 'moduleTitle'
+    | 'moduleName'
+    | 'ontologyVerificationState'
+    | 'passingThreshold'
+    | 'repositoryAnchorId'
+    | 'sequenceOrder'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -38,21 +41,15 @@ export namespace CurriculumModule {
     /**
      *   property status: active
      *
-     *   display name: 'ContentVersion'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly contentVersion: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DurationHours'
-     */
-    readonly durationHours: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -65,6 +62,12 @@ export namespace CurriculumModule {
      *   display name: 'EntityId'
      */
     readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'EstimatedDurationMinutes'
+     */
+    readonly estimatedDurationMinutes: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -86,15 +89,33 @@ export namespace CurriculumModule {
     /**
      *   property status: active
      *
-     *   display name: 'ModuleCode'
+     *   display name: 'ModuleName'
      */
-    readonly moduleCode: $PropType['string'] | undefined;
+    readonly moduleName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ModuleTitle'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly moduleTitle: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PassingThreshold'
+     */
+    readonly passingThreshold: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SequenceOrder'
+     */
+    readonly sequenceOrder: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface CurriculumModule extends $ObjectTypeDefinition {
     strictProps: CurriculumModule.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CurriculumModule';
-    description: 'A discrete learning unit within a certification program covering specific knowledge domains.';
+    description: 'An individual learning or assessment module within a certification program.';
     displayName: 'Curriculum Module';
     icon: {
       type: 'blueprint';
@@ -146,10 +167,10 @@ export interface CurriculumModule extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       parentProgram: $ObjectMetadata.Link<CertificationProgram, false>;
@@ -161,21 +182,15 @@ export interface CurriculumModule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ContentVersion'
+       *   display name: 'CanonicalTargetId'
        */
-      contentVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DurationHours'
-       */
-      durationHours: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -188,6 +203,12 @@ export interface CurriculumModule extends $ObjectTypeDefinition {
        *   display name: 'EntityId'
        */
       entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EstimatedDurationMinutes'
+       */
+      estimatedDurationMinutes: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +230,33 @@ export interface CurriculumModule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ModuleCode'
+       *   display name: 'ModuleName'
        */
-      moduleCode: $PropertyDef<'string', 'nullable', 'single'>;
+      moduleName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ModuleTitle'
+       *   display name: 'OntologyVerificationState'
        */
-      moduleTitle: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PassingThreshold'
+       */
+      passingThreshold: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SequenceOrder'
+       */
+      sequenceOrder: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *

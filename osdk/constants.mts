@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cs-cert" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cs-cert-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.cscertitonami" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.cscertcredentiallifecycle" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCsCert" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Itonami Certification Service" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for managing certification programs, candidate assessments, and credential issuance within the Itonami cloud services platform." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/cs-cert-itonami-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ITonami Certification Credential Lifecycle" as const;
+export const ONTOLOGY_SUMMARY = "Ontology governing the end-to-end certification credential lifecycle for ITonami cloud infrastructure operators, from candidate registration through assessment, issuance, renewal, and revocation." as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "hypothesis" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.SekaiShushuDomain" as const;
+export const CANONICAL_PARENT_INTERFACE = "gov.DomainGovernedArtifact" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.SekaiShushuDomain)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "csCertCredentialLifecycleToRepositoryAnchor",
+    "fromObject": "CandidateRecord",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "csCertCredentialLifecycleToCanonicalParent",
+    "fromObject": "CandidateRecord",
+    "targetObject": "oac.SekaiShushuDomain",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 2 as const;
+export const SDK_PACKAGE_NAME = "@itonami/cs-cert-credential-lifecycle-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,11 +39,11 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "CertificationProgram": "entityId",
   "CandidateRecord": "entityId",
+  "CertificationProgram": "entityId",
+  "CurriculumModule": "entityId",
   "AssessmentSession": "entityId",
   "CredentialIssuance": "entityId",
-  "CurriculumModule": "entityId",
   "RenewalRequest": "entityId"
 } as const;
 export const ACTION_BINDINGS = {
